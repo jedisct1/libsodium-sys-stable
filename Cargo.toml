@@ -11,6 +11,18 @@ name = "libsodium-sys-stable"
 repository = "https://github.com/jedisct1/libsodium-sys-stable"
 categories = ["cryptography", "api-bindings"]
 version = "1.24.6"
+include = [
+    "/src/**/*.rs",
+    "/build.rs",
+    "/LATEST.tar.gz",
+    "/LATEST.tar.gz.minisig",
+    "/wit/*.wit",
+    "/wai/*.wai",
+    "/README.md",
+    "/LICENSE",
+    "/LICENSE-APACHE",
+    "/LICENSE-MIT",
+]
 
 [build-dependencies]
 cc = "1.11.1"
