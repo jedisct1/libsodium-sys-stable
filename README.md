@@ -28,7 +28,7 @@ The build process can be controlled through several environment variables:
 
 When building libsodium from source, these variables apply:
 
-- **`SODIUM_DIST_DIR`**: Path to a local directory containing libsodium distribution archives (`.tar.gz` files with `.minisig` signatures). Useful for offline builds or using specific versions.
+- **`SODIUM_DIST_DIR`**: Path to a local directory containing libsodium distribution archives (`.tar.gz` files with `.minisig2` signatures). Useful for offline builds or using specific versions.
 - **`SODIUM_DISABLE_PIE`**: When set (any value), disables Position Independent Executable during compilation.
 - **`SODIUM_LDFLAGS`**: Additional linker flags to pass when building libsodium.
 - **`NUM_JOBS`**: Number of parallel jobs to use during compilation (passed to `make -j`).

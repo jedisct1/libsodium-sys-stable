@@ -15,7 +15,7 @@ include = [
     "/src/**/*.rs",
     "/build.rs",
     "/LATEST.tar.gz",
-    "/LATEST.tar.gz.minisig",
+    "/LATEST.tar.gz.minisig2",
     "/wit/*.wit",
     "/wai/*.wai",
     "/README.md",

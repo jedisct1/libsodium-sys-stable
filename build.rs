@@ -88,7 +88,7 @@ fn extract_libsodium_precompiled_msvc(_: &str, _: &Path, install_dir: &Path) -> 
     // Determine filename for pre-built MSVC binaries
     let basename = "libsodium-1.0.22-stable-msvc";
     let filename = format!("{}.zip", basename);
-    let signature_filename = format!("{}.zip.minisig", basename);
+    let signature_filename = format!("{}.zip.minisig2", basename);
 
     // Read binaries archive from disk (or download if requested) & verify signature
     let archive_bin = retrieve_and_verify_archive(&filename, &signature_filename);
@@ -113,7 +113,7 @@ fn extract_libsodium_precompiled_mingw(_: &str, _: &Path, install_dir: &Path) ->
     // Determine filename for pre-built MinGW binaries
     let basename = "libsodium-1.0.22-stable-mingw";
     let filename = format!("{}.tar.gz", basename);
-    let signature_filename = format!("{}.tar.gz.minisig", basename);
+    let signature_filename = format!("{}.tar.gz.minisig2", basename);
 
     // Read binaries archive from disk (or download if requested) & verify signature
     let archive_bin = retrieve_and_verify_archive(&filename, &signature_filename);
@@ -380,7 +380,7 @@ fn retrieve_and_verify_archive(filename: &str, signature_filename: &str) -> Vec<
     use std::io::prelude::*;
 
     let pk =
-        PublicKey::from_base64("RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3").unwrap();
+        PublicKey::from_base64("U0ydTozIP3s57PgrY/1q9ZDA1h28+6Yg2Omth5KCXI18cSA/YcLZe3ks").unwrap();
 
     if let Ok(dist_dir) = env::var("SODIUM_DIST_DIR") {
         let _ = fs::metadata(&dist_dir).expect("SODIUM_DIST_DIR directory does not exist");
@@ -477,7 +477,7 @@ fn install_from_source() -> Result<(), String> {
     let basedir = "libsodium-stable";
     let basename = "LATEST";
     let filename = format!("{basename}.tar.gz");
-    let signature_filename = format!("{basename}.tar.gz.minisig");
+    let signature_filename = format!("{basename}.tar.gz.minisig2");
 
     // Read source archive from disk (or download if requested) & verify signature
     let archive_bin = retrieve_and_verify_archive(&filename, &signature_filename);
