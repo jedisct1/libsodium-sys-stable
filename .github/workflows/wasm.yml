@@ -12,18 +12,23 @@ jobs:
           - target: wasm32-wasip1
             interface: plain
             features: ""
+            zig: 0.17.1
           - target: wasm32-wasip1
             interface: WAI
             features: --features wasmer-wai
+            zig: 0.17.1
           - target: wasm32-wasip1
             interface: WAI wasmer
             features: --features wasmer-wai,wasmer
-          - target: wasm32-wasip2
+            zig: 0.17.1
+          - target: wasm32-wasip3
             interface: plain
             features: ""
-          - target: wasm32-wasip2
+            zig: master
+          - target: wasm32-wasip3
             interface: component
             features: --features wasi-component
+            zig: master
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,10 +36,14 @@ jobs:
       - name: Install Zig
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.17.1
+          version: ${{ matrix.zig }}
 
       - name: Install Rust target
         run: rustup target add ${{ matrix.target }}
 
       - name: Build and link
         run: cargo test --release --target ${{ matrix.target }} ${{ matrix.features }} --no-run
+
+      - name: Build the component
+        if: matrix.interface == 'component'
+        run: cargo rustc --release --target ${{ matrix.target }} ${{ matrix.features }} --crate-type cdylib

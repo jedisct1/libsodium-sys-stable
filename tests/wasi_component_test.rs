@@ -4,23 +4,23 @@
 //! Run with: cargo test --test wasi_component_test
 //!
 //! Note: These tests require wasm-tools and wasmtime to be installed.
-//! They also require Zig and the wasm32-wasip2 target to be installed.
+//! They also require Zig 0.18 or later and the wasm32-wasip3 target to be installed.
 
 use std::process::Command;
 
-const WASM_PATH: &str = "target/wasm32-wasip2/release/libsodium_sys.wasm";
+const WASM_PATH: &str = "target/wasm32-wasip3/release/libsodium_sys.wasm";
 
 // Returns false if the target or Zig is not installed, and panics if the build fails
 fn build_wasm_component() -> bool {
-    // Check if wasm32-wasip2 target is available
+    // Check if wasm32-wasip3 target is available
     let target_check = Command::new("rustup")
         .args(["target", "list", "--installed"])
         .output()
         .expect("Failed to check targets");
 
     let targets = String::from_utf8_lossy(&target_check.stdout);
-    if !targets.contains("wasm32-wasip2") {
-        eprintln!("wasm32-wasip2 target not installed, skipping test");
+    if !targets.contains("wasm32-wasip3") {
+        eprintln!("wasm32-wasip3 target not installed, skipping test");
         return false;
     }
 
@@ -34,7 +34,7 @@ fn build_wasm_component() -> bool {
         .args([
             "rustc",
             "--target",
-            "wasm32-wasip2",
+            "wasm32-wasip3",
             "--features",
             "wasi-component",
             "--release",

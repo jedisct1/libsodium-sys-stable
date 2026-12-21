@@ -157,7 +157,27 @@ fn get_precompiled_lib_dir_msvc_arm64(install_dir: &Path) -> PathBuf {
     }
 }
 
-fn compile_libsodium_wasm_freestanding(
+// Make sure that Zig supports the wasip3 ABI; older versions produce objects that don't link
+fn check_zig_supports_wasip3() -> Result<(), String> {
+    let output = std::process::Command::new("zig")
+        .arg("version")
+        .output()
+        .map_err(|error| format!("Zig 0.18 or later is required for wasm32-wasip3: {error}"))?;
+    let version = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    let mut parts = version
+        .split('.')
+        .map_while(|part| part.parse::<u32>().ok());
+    match (parts.next(), parts.next()) {
+        (Some(major), Some(minor)) if (major, minor) >= (0, 18) => Ok(()),
+        _ => Err(format!(
+            "wasm32-wasip3 needs Zig 0.18 or later, but the installed version is {version}.\n\
+             If Zig 0.18 is not released yet, use a development build from https://ziglang.org/download/"
+        )),
+    }
+}
+
+fn compile_libsodium_wasm(
+    target: &str,
     source_dir: &Path,
     install_dir: &Path,
 ) -> Result<PathBuf, String> {
@@ -168,15 +188,29 @@ fn compile_libsodium_wasm_freestanding(
     } else {
         "-Dcpu=lime1"
     };
-    let build_output = Command::new("zig")
+    let mut build_cmd = Command::new("zig");
+    build_cmd
         .current_dir(source_dir)
         .arg("build")
         .arg("--prefix")
-        .arg(install_dir)
-        .args([
+        .arg(install_dir);
+    if target.contains("wasip3") {
+        check_zig_supports_wasip3()?;
+        // Zig doesn't include the WASI libc headers, so use the ones from libsodium
+        build_cmd.args([
+            "-Dtarget=wasm32-wasi.0.3.0",
+            "--search-prefix",
+            "builds/wasm32-freestanding",
+        ]);
+    } else {
+        build_cmd.args([
             "-Dtarget=wasm32-freestanding",
-            cpu,
             "-Dwasm_freestanding_libc=false",
+        ]);
+    }
+    let build_output = build_cmd
+        .args([
+            cpu,
             "-Doptimize=ReleaseFast",
             "-Dstatic=true",
             "-Dshared=false",
@@ -185,13 +219,13 @@ fn compile_libsodium_wasm_freestanding(
         .output()
         .map_err(|error| {
             format!(
-                "Failed to run 'zig build' for wasm32-freestanding: {error}\n\
+                "Failed to run 'zig build' for {target}: {error}\n\
                  The Zig SDK needs to be installed in order to cross-compile to WebAssembly."
             )
         })?;
     if !build_output.status.success() {
         return Err(format!(
-            "Failed to build libsodium for wasm32-freestanding.\n{}\n{}",
+            "Failed to build libsodium for {target}.\n{}\n{}",
             String::from_utf8_lossy(&build_output.stdout),
             String::from_utf8_lossy(&build_output.stderr)
         ));
@@ -511,7 +545,7 @@ fn install_from_source() -> Result<(), String> {
     source_dir.push(basedir);
 
     let lib_dir = if target.contains("-wasi") {
-        compile_libsodium_wasm_freestanding(&source_dir, &install_dir)?
+        compile_libsodium_wasm(&target, &source_dir, &install_dir)?
     } else {
         compile_libsodium_traditional(&target, &source_dir, &install_dir)?
     };
@@ -541,6 +575,10 @@ fn main() {
     println!("cargo:rerun-if-env-changed=SODIUM_USE_PKG_CONFIG");
     println!("cargo:rerun-if-env-changed=VCPKGRS_DYNAMIC");
     println!("cargo:rerun-if-env-changed=SODIUM_DISABLE_PIE");
+
+    if Target::get().name.contains("wasip2") {
+        panic!("wasm32-wasip2 is not supported any more. Use the wasm32-wasip3 target instead.");
+    }
 
     let lib_dir_isset = env::var("SODIUM_LIB_DIR").is_ok();
     let use_pkg_isset = if cfg!(feature = "use-pkg-config") {

@@ -1,5 +1,5 @@
 //! Simple test to verify the WASI component compiles and exports work
-//! Build with: cargo build --example wasi_component_test --target wasm32-wasip2 --features wasi-component
+//! Build with: cargo build --example wasi_component_test --target wasm32-wasip3 --features wasi-component
 
 fn main() {
     // Initialize libsodium
