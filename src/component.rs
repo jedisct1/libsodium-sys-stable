@@ -427,6 +427,173 @@ impl exports::libsodium::crypto::sign::Guest for Component {
     }
 }
 
+impl exports::libsodium::crypto::pqsign_mldsa44::Guest for Component {
+    fn public_key_bytes() -> u32 {
+        crypto_impl::pqsign_mldsa44_public_key_bytes()
+    }
+
+    fn secret_key_bytes() -> u32 {
+        crypto_impl::pqsign_mldsa44_secret_key_bytes()
+    }
+
+    fn signature_bytes() -> u32 {
+        crypto_impl::pqsign_mldsa44_signature_bytes()
+    }
+
+    fn seed_bytes() -> u32 {
+        crypto_impl::pqsign_mldsa44_seed_bytes()
+    }
+
+    fn context_bytes_max() -> u32 {
+        crypto_impl::pqsign_mldsa44_context_bytes_max()
+    }
+
+    fn keypair() -> exports::libsodium::crypto::types::SignKeyPair {
+        let (public_key, secret_key) = crypto_impl::pqsign_mldsa44_keypair();
+        exports::libsodium::crypto::types::SignKeyPair {
+            public_key,
+            secret_key,
+        }
+    }
+
+    fn seed_keypair(
+        seed: Vec<u8>,
+    ) -> Result<
+        exports::libsodium::crypto::types::SignKeyPair,
+        exports::libsodium::crypto::types::CryptoError,
+    > {
+        crypto_impl::pqsign_mldsa44_seed_keypair(&seed)
+            .map(
+                |(public_key, secret_key)| exports::libsodium::crypto::types::SignKeyPair {
+                    public_key,
+                    secret_key,
+                },
+            )
+            .map_err(to_wit_error)
+    }
+
+    fn detached(
+        message: Vec<u8>,
+        secret_key: Vec<u8>,
+    ) -> Result<Vec<u8>, exports::libsodium::crypto::types::CryptoError> {
+        crypto_impl::pqsign_mldsa44_detached(&message, &secret_key).map_err(to_wit_error)
+    }
+
+    fn detached_ctx(
+        message: Vec<u8>,
+        context: Vec<u8>,
+        secret_key: Vec<u8>,
+    ) -> Result<Vec<u8>, exports::libsodium::crypto::types::CryptoError> {
+        crypto_impl::pqsign_mldsa44_detached_ctx(&message, &context, &secret_key)
+            .map_err(to_wit_error)
+    }
+
+    fn verify_detached(
+        signature: Vec<u8>,
+        message: Vec<u8>,
+        public_key: Vec<u8>,
+    ) -> Result<(), exports::libsodium::crypto::types::CryptoError> {
+        crypto_impl::pqsign_mldsa44_verify_detached(&signature, &message, &public_key)
+            .map_err(to_wit_error)
+    }
+
+    fn verify_detached_ctx(
+        signature: Vec<u8>,
+        message: Vec<u8>,
+        context: Vec<u8>,
+        public_key: Vec<u8>,
+    ) -> Result<(), exports::libsodium::crypto::types::CryptoError> {
+        crypto_impl::pqsign_mldsa44_verify_detached_ctx(&signature, &message, &context, &public_key)
+            .map_err(to_wit_error)
+    }
+}
+
+impl exports::libsodium::crypto::pqsign_slhdsa_sha2128s::Guest for Component {
+    fn public_key_bytes() -> u32 {
+        crypto_impl::pqsign_slhdsa_sha2128s_public_key_bytes()
+    }
+
+    fn secret_key_bytes() -> u32 {
+        crypto_impl::pqsign_slhdsa_sha2128s_secret_key_bytes()
+    }
+
+    fn signature_bytes() -> u32 {
+        crypto_impl::pqsign_slhdsa_sha2128s_signature_bytes()
+    }
+
+    fn seed_bytes() -> u32 {
+        crypto_impl::pqsign_slhdsa_sha2128s_seed_bytes()
+    }
+
+    fn context_bytes_max() -> u32 {
+        crypto_impl::pqsign_slhdsa_sha2128s_context_bytes_max()
+    }
+
+    fn keypair() -> exports::libsodium::crypto::types::SignKeyPair {
+        let (public_key, secret_key) = crypto_impl::pqsign_slhdsa_sha2128s_keypair();
+        exports::libsodium::crypto::types::SignKeyPair {
+            public_key,
+            secret_key,
+        }
+    }
+
+    fn seed_keypair(
+        seed: Vec<u8>,
+    ) -> Result<
+        exports::libsodium::crypto::types::SignKeyPair,
+        exports::libsodium::crypto::types::CryptoError,
+    > {
+        crypto_impl::pqsign_slhdsa_sha2128s_seed_keypair(&seed)
+            .map(
+                |(public_key, secret_key)| exports::libsodium::crypto::types::SignKeyPair {
+                    public_key,
+                    secret_key,
+                },
+            )
+            .map_err(to_wit_error)
+    }
+
+    fn detached(
+        message: Vec<u8>,
+        secret_key: Vec<u8>,
+    ) -> Result<Vec<u8>, exports::libsodium::crypto::types::CryptoError> {
+        crypto_impl::pqsign_slhdsa_sha2128s_detached(&message, &secret_key).map_err(to_wit_error)
+    }
+
+    fn detached_ctx(
+        message: Vec<u8>,
+        context: Vec<u8>,
+        secret_key: Vec<u8>,
+    ) -> Result<Vec<u8>, exports::libsodium::crypto::types::CryptoError> {
+        crypto_impl::pqsign_slhdsa_sha2128s_detached_ctx(&message, &context, &secret_key)
+            .map_err(to_wit_error)
+    }
+
+    fn verify_detached(
+        signature: Vec<u8>,
+        message: Vec<u8>,
+        public_key: Vec<u8>,
+    ) -> Result<(), exports::libsodium::crypto::types::CryptoError> {
+        crypto_impl::pqsign_slhdsa_sha2128s_verify_detached(&signature, &message, &public_key)
+            .map_err(to_wit_error)
+    }
+
+    fn verify_detached_ctx(
+        signature: Vec<u8>,
+        message: Vec<u8>,
+        context: Vec<u8>,
+        public_key: Vec<u8>,
+    ) -> Result<(), exports::libsodium::crypto::types::CryptoError> {
+        crypto_impl::pqsign_slhdsa_sha2128s_verify_detached_ctx(
+            &signature,
+            &message,
+            &context,
+            &public_key,
+        )
+        .map_err(to_wit_error)
+    }
+}
+
 // ============================================================================
 // Generic Hash
 // ============================================================================

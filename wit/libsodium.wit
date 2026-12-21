@@ -1,4 +1,4 @@
-package libsodium:crypto@1.0.22;
+package libsodium:crypto@1.0.23;
 
 /// Core libsodium cryptographic primitives exposed as a WASI component.
 /// This interface provides safe wrappers around libsodium's functionality.
@@ -246,6 +246,82 @@ interface sign {
 
     /// Convert Ed25519 secret key to X25519
     ed25519-sk-to-curve25519: func(ed25519-sk: list<u8>) -> result<list<u8>, crypto-error>;
+}
+
+/// Post-quantum signatures (ML-DSA-44)
+interface pqsign-mldsa44 {
+    use types.{crypto-error, sign-key-pair};
+
+    /// Public key size in bytes (1312)
+    public-key-bytes: func() -> u32;
+
+    /// Secret key size in bytes (2560)
+    secret-key-bytes: func() -> u32;
+
+    /// Signature size in bytes (2420)
+    signature-bytes: func() -> u32;
+
+    /// Seed size in bytes (32)
+    seed-bytes: func() -> u32;
+
+    /// Maximum context size in bytes (255)
+    context-bytes-max: func() -> u32;
+
+    /// Generate a random signing key pair
+    keypair: func() -> sign-key-pair;
+
+    /// Generate a signing key pair from a seed
+    seed-keypair: func(seed: list<u8>) -> result<sign-key-pair, crypto-error>;
+
+    /// Create a detached signature
+    detached: func(message: list<u8>, secret-key: list<u8>) -> result<list<u8>, crypto-error>;
+
+    /// Create a detached signature bound to a context
+    detached-ctx: func(message: list<u8>, context: list<u8>, secret-key: list<u8>) -> result<list<u8>, crypto-error>;
+
+    /// Verify a detached signature
+    verify-detached: func(signature: list<u8>, message: list<u8>, public-key: list<u8>) -> result<_, crypto-error>;
+
+    /// Verify a detached signature bound to a context
+    verify-detached-ctx: func(signature: list<u8>, message: list<u8>, context: list<u8>, public-key: list<u8>) -> result<_, crypto-error>;
+}
+
+/// Post-quantum signatures (SLH-DSA-SHA2-128s)
+interface pqsign-slhdsa-sha2128s {
+    use types.{crypto-error, sign-key-pair};
+
+    /// Public key size in bytes (32)
+    public-key-bytes: func() -> u32;
+
+    /// Secret key size in bytes (64)
+    secret-key-bytes: func() -> u32;
+
+    /// Signature size in bytes (7856)
+    signature-bytes: func() -> u32;
+
+    /// Seed size in bytes (48)
+    seed-bytes: func() -> u32;
+
+    /// Maximum context size in bytes (255)
+    context-bytes-max: func() -> u32;
+
+    /// Generate a random signing key pair
+    keypair: func() -> sign-key-pair;
+
+    /// Generate a signing key pair from a seed
+    seed-keypair: func(seed: list<u8>) -> result<sign-key-pair, crypto-error>;
+
+    /// Create a detached signature
+    detached: func(message: list<u8>, secret-key: list<u8>) -> result<list<u8>, crypto-error>;
+
+    /// Create a detached signature bound to a context
+    detached-ctx: func(message: list<u8>, context: list<u8>, secret-key: list<u8>) -> result<list<u8>, crypto-error>;
+
+    /// Verify a detached signature
+    verify-detached: func(signature: list<u8>, message: list<u8>, public-key: list<u8>) -> result<_, crypto-error>;
+
+    /// Verify a detached signature bound to a context
+    verify-detached-ctx: func(signature: list<u8>, message: list<u8>, context: list<u8>, public-key: list<u8>) -> result<_, crypto-error>;
 }
 
 /// Generic hashing (BLAKE2b)
@@ -1919,6 +1995,8 @@ world libsodium {
     export crypto-box-xchacha20poly1305;
     export seal;
     export sign;
+    export pqsign-mldsa44;
+    export pqsign-slhdsa-sha2128s;
     export generichash;
     export generichash-state;
     export sha256;

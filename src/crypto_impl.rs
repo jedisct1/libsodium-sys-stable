@@ -710,6 +710,232 @@ pub fn sign_verify_detached(
     }
 }
 
+pub fn pqsign_mldsa44_public_key_bytes() -> u32 {
+    crypto_pqsign_mldsa44_PUBLICKEYBYTES
+}
+
+pub fn pqsign_mldsa44_secret_key_bytes() -> u32 {
+    crypto_pqsign_mldsa44_SECRETKEYBYTES
+}
+
+pub fn pqsign_mldsa44_signature_bytes() -> u32 {
+    crypto_pqsign_mldsa44_BYTES
+}
+
+pub fn pqsign_mldsa44_seed_bytes() -> u32 {
+    crypto_pqsign_mldsa44_SEEDBYTES
+}
+
+pub fn pqsign_mldsa44_context_bytes_max() -> u32 {
+    crypto_pqsign_mldsa44_CONTEXTBYTES_MAX
+}
+
+pub fn pqsign_mldsa44_keypair() -> (Vec<u8>, Vec<u8>) {
+    let mut pk = vec![0u8; crypto_pqsign_mldsa44_PUBLICKEYBYTES as usize];
+    let mut sk = vec![0u8; crypto_pqsign_mldsa44_SECRETKEYBYTES as usize];
+    unsafe {
+        crypto_pqsign_mldsa44_keypair(pk.as_mut_ptr(), sk.as_mut_ptr());
+    }
+    (pk, sk)
+}
+
+pub fn pqsign_mldsa44_seed_keypair(seed: &[u8]) -> CryptoResult<(Vec<u8>, Vec<u8>)> {
+    if seed.len() != crypto_pqsign_mldsa44_SEEDBYTES as usize {
+        return Err(CryptoError::InvalidKeySize);
+    }
+    let mut pk = vec![0u8; crypto_pqsign_mldsa44_PUBLICKEYBYTES as usize];
+    let mut sk = vec![0u8; crypto_pqsign_mldsa44_SECRETKEYBYTES as usize];
+    let ret = unsafe {
+        crypto_pqsign_mldsa44_seed_keypair(pk.as_mut_ptr(), sk.as_mut_ptr(), seed.as_ptr())
+    };
+    if ret == 0 {
+        Ok((pk, sk))
+    } else {
+        Err(CryptoError::OperationFailed)
+    }
+}
+
+pub fn pqsign_mldsa44_detached(message: &[u8], secret_key: &[u8]) -> CryptoResult<Vec<u8>> {
+    pqsign_mldsa44_detached_ctx(message, &[], secret_key)
+}
+
+pub fn pqsign_mldsa44_detached_ctx(
+    message: &[u8],
+    context: &[u8],
+    secret_key: &[u8],
+) -> CryptoResult<Vec<u8>> {
+    if secret_key.len() != crypto_pqsign_mldsa44_SECRETKEYBYTES as usize {
+        return Err(CryptoError::InvalidKeySize);
+    }
+    let mut signature = vec![0u8; crypto_pqsign_mldsa44_BYTES as usize];
+    let ret = unsafe {
+        crypto_pqsign_mldsa44_detached_ctx(
+            signature.as_mut_ptr(),
+            std::ptr::null_mut(),
+            message.as_ptr(),
+            message.len() as u64,
+            context.as_ptr(),
+            context.len(),
+            secret_key.as_ptr(),
+        )
+    };
+    if ret == 0 {
+        Ok(signature)
+    } else {
+        Err(CryptoError::OperationFailed)
+    }
+}
+
+pub fn pqsign_mldsa44_verify_detached(
+    signature: &[u8],
+    message: &[u8],
+    public_key: &[u8],
+) -> CryptoResult<()> {
+    pqsign_mldsa44_verify_detached_ctx(signature, message, &[], public_key)
+}
+
+pub fn pqsign_mldsa44_verify_detached_ctx(
+    signature: &[u8],
+    message: &[u8],
+    context: &[u8],
+    public_key: &[u8],
+) -> CryptoResult<()> {
+    if public_key.len() != crypto_pqsign_mldsa44_PUBLICKEYBYTES as usize {
+        return Err(CryptoError::InvalidKeySize);
+    }
+    if signature.len() != crypto_pqsign_mldsa44_BYTES as usize {
+        return Err(CryptoError::VerificationFailed);
+    }
+    let ret = unsafe {
+        crypto_pqsign_mldsa44_verify_detached_ctx(
+            signature.as_ptr(),
+            message.as_ptr(),
+            message.len() as u64,
+            context.as_ptr(),
+            context.len(),
+            public_key.as_ptr(),
+        )
+    };
+    if ret == 0 {
+        Ok(())
+    } else {
+        Err(CryptoError::VerificationFailed)
+    }
+}
+
+pub fn pqsign_slhdsa_sha2128s_public_key_bytes() -> u32 {
+    crypto_pqsign_slhdsa_sha2128s_PUBLICKEYBYTES
+}
+
+pub fn pqsign_slhdsa_sha2128s_secret_key_bytes() -> u32 {
+    crypto_pqsign_slhdsa_sha2128s_SECRETKEYBYTES
+}
+
+pub fn pqsign_slhdsa_sha2128s_signature_bytes() -> u32 {
+    crypto_pqsign_slhdsa_sha2128s_BYTES
+}
+
+pub fn pqsign_slhdsa_sha2128s_seed_bytes() -> u32 {
+    crypto_pqsign_slhdsa_sha2128s_SEEDBYTES
+}
+
+pub fn pqsign_slhdsa_sha2128s_context_bytes_max() -> u32 {
+    crypto_pqsign_slhdsa_sha2128s_CONTEXTBYTES_MAX
+}
+
+pub fn pqsign_slhdsa_sha2128s_keypair() -> (Vec<u8>, Vec<u8>) {
+    let mut pk = vec![0u8; crypto_pqsign_slhdsa_sha2128s_PUBLICKEYBYTES as usize];
+    let mut sk = vec![0u8; crypto_pqsign_slhdsa_sha2128s_SECRETKEYBYTES as usize];
+    unsafe {
+        crypto_pqsign_slhdsa_sha2128s_keypair(pk.as_mut_ptr(), sk.as_mut_ptr());
+    }
+    (pk, sk)
+}
+
+pub fn pqsign_slhdsa_sha2128s_seed_keypair(seed: &[u8]) -> CryptoResult<(Vec<u8>, Vec<u8>)> {
+    if seed.len() != crypto_pqsign_slhdsa_sha2128s_SEEDBYTES as usize {
+        return Err(CryptoError::InvalidKeySize);
+    }
+    let mut pk = vec![0u8; crypto_pqsign_slhdsa_sha2128s_PUBLICKEYBYTES as usize];
+    let mut sk = vec![0u8; crypto_pqsign_slhdsa_sha2128s_SECRETKEYBYTES as usize];
+    let ret = unsafe {
+        crypto_pqsign_slhdsa_sha2128s_seed_keypair(pk.as_mut_ptr(), sk.as_mut_ptr(), seed.as_ptr())
+    };
+    if ret == 0 {
+        Ok((pk, sk))
+    } else {
+        Err(CryptoError::OperationFailed)
+    }
+}
+
+pub fn pqsign_slhdsa_sha2128s_detached(message: &[u8], secret_key: &[u8]) -> CryptoResult<Vec<u8>> {
+    pqsign_slhdsa_sha2128s_detached_ctx(message, &[], secret_key)
+}
+
+pub fn pqsign_slhdsa_sha2128s_detached_ctx(
+    message: &[u8],
+    context: &[u8],
+    secret_key: &[u8],
+) -> CryptoResult<Vec<u8>> {
+    if secret_key.len() != crypto_pqsign_slhdsa_sha2128s_SECRETKEYBYTES as usize {
+        return Err(CryptoError::InvalidKeySize);
+    }
+    let mut signature = vec![0u8; crypto_pqsign_slhdsa_sha2128s_BYTES as usize];
+    let ret = unsafe {
+        crypto_pqsign_slhdsa_sha2128s_detached_ctx(
+            signature.as_mut_ptr(),
+            std::ptr::null_mut(),
+            message.as_ptr(),
+            message.len() as u64,
+            context.as_ptr(),
+            context.len(),
+            secret_key.as_ptr(),
+        )
+    };
+    if ret == 0 {
+        Ok(signature)
+    } else {
+        Err(CryptoError::OperationFailed)
+    }
+}
+
+pub fn pqsign_slhdsa_sha2128s_verify_detached(
+    signature: &[u8],
+    message: &[u8],
+    public_key: &[u8],
+) -> CryptoResult<()> {
+    pqsign_slhdsa_sha2128s_verify_detached_ctx(signature, message, &[], public_key)
+}
+
+pub fn pqsign_slhdsa_sha2128s_verify_detached_ctx(
+    signature: &[u8],
+    message: &[u8],
+    context: &[u8],
+    public_key: &[u8],
+) -> CryptoResult<()> {
+    if public_key.len() != crypto_pqsign_slhdsa_sha2128s_PUBLICKEYBYTES as usize {
+        return Err(CryptoError::InvalidKeySize);
+    }
+    if signature.len() != crypto_pqsign_slhdsa_sha2128s_BYTES as usize {
+        return Err(CryptoError::VerificationFailed);
+    }
+    let ret = unsafe {
+        crypto_pqsign_slhdsa_sha2128s_verify_detached_ctx(
+            signature.as_ptr(),
+            message.as_ptr(),
+            message.len() as u64,
+            context.as_ptr(),
+            context.len(),
+            public_key.as_ptr(),
+        )
+    };
+    if ret == 0 {
+        Ok(())
+    } else {
+        Err(CryptoError::VerificationFailed)
+    }
+}
+
 // ============================================================================
 // Generichash (BLAKE2b)
 // ============================================================================

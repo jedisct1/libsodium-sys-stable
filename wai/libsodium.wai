@@ -242,6 +242,80 @@ sign-ed25519-pk-to-curve25519: func(ed25519-pk: list<u8>) -> expected<list<u8>, 
 sign-ed25519-sk-to-curve25519: func(ed25519-sk: list<u8>) -> expected<list<u8>, crypto-error>
 
 // ============================================================================
+// Pqsign Mldsa44 - Post-quantum signatures (ML-DSA-44)
+// ============================================================================
+
+/// Public key size in bytes (1312)
+pqsign-mldsa44-public-key-bytes: func() -> u32
+
+/// Secret key size in bytes (2560)
+pqsign-mldsa44-secret-key-bytes: func() -> u32
+
+/// Signature size in bytes (2420)
+pqsign-mldsa44-signature-bytes: func() -> u32
+
+/// Seed size in bytes (32)
+pqsign-mldsa44-seed-bytes: func() -> u32
+
+/// Maximum context size in bytes (255)
+pqsign-mldsa44-context-bytes-max: func() -> u32
+
+/// Generate a random signing key pair
+pqsign-mldsa44-keypair: func() -> sign-key-pair
+
+/// Generate a signing key pair from a seed
+pqsign-mldsa44-seed-keypair: func(seed: list<u8>) -> expected<sign-key-pair, crypto-error>
+
+/// Create a detached signature
+pqsign-mldsa44-detached: func(message: list<u8>, secret-key: list<u8>) -> expected<list<u8>, crypto-error>
+
+/// Create a detached signature bound to a context
+pqsign-mldsa44-detached-ctx: func(message: list<u8>, context: list<u8>, secret-key: list<u8>) -> expected<list<u8>, crypto-error>
+
+/// Verify a detached signature
+pqsign-mldsa44-verify-detached: func(signature: list<u8>, message: list<u8>, public-key: list<u8>) -> expected<unit, crypto-error>
+
+/// Verify a detached signature bound to a context
+pqsign-mldsa44-verify-detached-ctx: func(signature: list<u8>, message: list<u8>, context: list<u8>, public-key: list<u8>) -> expected<unit, crypto-error>
+
+// ============================================================================
+// Pqsign Slhdsa Sha2128s - Post-quantum signatures (SLH-DSA-SHA2-128s)
+// ============================================================================
+
+/// Public key size in bytes (32)
+pqsign-slhdsa-sha2128s-public-key-bytes: func() -> u32
+
+/// Secret key size in bytes (64)
+pqsign-slhdsa-sha2128s-secret-key-bytes: func() -> u32
+
+/// Signature size in bytes (7856)
+pqsign-slhdsa-sha2128s-signature-bytes: func() -> u32
+
+/// Seed size in bytes (48)
+pqsign-slhdsa-sha2128s-seed-bytes: func() -> u32
+
+/// Maximum context size in bytes (255)
+pqsign-slhdsa-sha2128s-context-bytes-max: func() -> u32
+
+/// Generate a random signing key pair
+pqsign-slhdsa-sha2128s-keypair: func() -> sign-key-pair
+
+/// Generate a signing key pair from a seed
+pqsign-slhdsa-sha2128s-seed-keypair: func(seed: list<u8>) -> expected<sign-key-pair, crypto-error>
+
+/// Create a detached signature
+pqsign-slhdsa-sha2128s-detached: func(message: list<u8>, secret-key: list<u8>) -> expected<list<u8>, crypto-error>
+
+/// Create a detached signature bound to a context
+pqsign-slhdsa-sha2128s-detached-ctx: func(message: list<u8>, context: list<u8>, secret-key: list<u8>) -> expected<list<u8>, crypto-error>
+
+/// Verify a detached signature
+pqsign-slhdsa-sha2128s-verify-detached: func(signature: list<u8>, message: list<u8>, public-key: list<u8>) -> expected<unit, crypto-error>
+
+/// Verify a detached signature bound to a context
+pqsign-slhdsa-sha2128s-verify-detached-ctx: func(signature: list<u8>, message: list<u8>, context: list<u8>, public-key: list<u8>) -> expected<unit, crypto-error>
+
+// ============================================================================
 // Generichash - Generic hashing (BLAKE2b)
 // ============================================================================
 

@@ -242,6 +242,8 @@ INTERFACE_DESCRIPTIONS = {
     'crypto-box-xchacha20poly1305': 'Public-key encryption with X25519-XChaCha20-Poly1305',
     'seal': 'Anonymous public-key encryption (sealed boxes)',
     'sign': 'Public-key signatures (Ed25519)',
+    'pqsign-mldsa44': 'Post-quantum signatures (ML-DSA-44)',
+    'pqsign-slhdsa-sha2128s': 'Post-quantum signatures (SLH-DSA-SHA2-128s)',
     'generichash': 'Generic hashing (BLAKE2b)',
     'generichash-state': 'Streaming generic hash (BLAKE2b)',
     'sha256': 'SHA-256 hashing',

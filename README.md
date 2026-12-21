@@ -41,7 +41,7 @@ On Windows, if libsodium is not found via environment variables or pkg-config, p
 - MinGW targets: `i686-pc-windows-gnu`, `x86_64-pc-windows-gnu`
 
 #### WebAssembly/WASI
-Compiling to WebAssembly/WASI targets requires the Zig compiler to be installed. The build automatically configures the appropriate flags for WASI compilation.
+Compiling to WebAssembly/WASI targets requires Zig 0.17 or later to be installed. The build automatically configures the appropriate flags for WASI compilation.
 
 By default, it targets the `lime1` CPU, a conservative feature set meant to be widely supported by WebAssembly runtimes.
 
@@ -68,21 +68,21 @@ The `wasi-component` feature enables building libsodium as a WASI component. Thi
 
 **Requirements:**
 - Rust 1.82 or later (for native `wasm32-wasip2` target support)
-- Zig compiler (for building libsodium C code)
+- Zig 0.17 or later (for building libsodium C code)
 
 **Build command:**
 ```bash
 cargo build --target wasm32-wasip2 --features wasi-component
 ```
 
-The WIT interface is defined in `wit/libsodium.wit` (package `libsodium:crypto@1.0.22`) and exposes the same comprehensive API as the WAI interface, organized into separate interfaces for each cryptographic primitive.
+The WIT interface is defined in `wit/libsodium.wit` (package `libsodium:crypto@1.0.23`) and exposes the same comprehensive API as the WAI interface, organized into separate interfaces for each cryptographic primitive.
 
 ### Wasmer WAI Support
 
 The `wasmer-wai` feature enables building libsodium with WAI (WebAssembly Interfaces) support for the Wasmer runtime with WASIX. This provides an alternative interface format for Wasmer's ecosystem.
 
 **Requirements:**
-- Zig compiler (for building libsodium C code)
+- Zig 0.17 or later (for building libsodium C code)
 
 **Build command:**
 ```bash
@@ -107,6 +107,7 @@ The WAI interface is defined in `wai/libsodium.wai` (generated from `wit/libsodi
 - Box (X25519-XSalsa20-Poly1305, X25519-XChaCha20-Poly1305)
 - Sealed boxes (anonymous encryption)
 - Digital signatures (Ed25519, Ed25519ph)
+- Post-quantum signatures (ML-DSA-44, SLH-DSA-SHA2-128s)
 - Key exchange (X25519)
 
 **Hashing and authentication:**

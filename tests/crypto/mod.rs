@@ -42,6 +42,8 @@ mod crypto_kem_xwing;
 mod crypto_kx;
 mod crypto_onetimeauth;
 mod crypto_onetimeauth_poly1305;
+mod crypto_pqsign_mldsa44;
+mod crypto_pqsign_slhdsa_sha2128s;
 mod crypto_pwhash;
 mod crypto_pwhash_alg;
 mod crypto_pwhash_argon2i;
