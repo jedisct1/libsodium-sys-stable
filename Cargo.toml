@@ -25,14 +25,14 @@ include = [
 ]
 
 [build-dependencies]
-cc = "1.13.0"
-libflate = "2.3.2"
+cc = "1.15.0"
+libflate = "2.3.3"
 minisign-verify = "0.3.2"
 pkg-config = "0.3.34"
-tar = "0.4.46"
+tar = "0.4.47"
 ureq = { version = "3.6.0", default-features = false }
 vcpkg = "0.2.15"
-zip = { version = "9.9", default-features = false, features = ["deflate"] }
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
 
 [dependencies]
 libc = { version = "0.2", default-features = false }
